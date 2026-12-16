@@ -33,10 +33,10 @@ const PORT = process.env.PORT || 5000;
 
 // ==================== MIDDLEWARE ====================
 
-// Allow requests from the React frontend
-app.use(cors({
-    origin: "http://localhost:5173"
-}));
+// Only the local Vite server needs cross-origin access.
+if (process.env.NODE_ENV !== "production") {
+    app.use(cors({ origin: "http://localhost:5173" }));
+}
 
 // Convert incoming JSON data into JavaScript objects
 app.use(express.json());
@@ -57,6 +57,20 @@ app.use("/api/subscriptions", subscriptionRoutes);
 
 // Dashboard APIs for financial calculations
 app.use("/api/dashboard", dashboardRoutes);
+
+// Serve the React build and support direct browser navigation on Render.
+if (process.env.NODE_ENV === "production") {
+    const path = require("node:path");
+    const dist = path.join(__dirname, "../client/dist");
+
+    // Serve compiled CSS, JavaScript and other assets.
+    app.use(express.static(dist));
+
+    // Return index.html only for React routes so unknown APIs still return 404.
+    app.get(["/", "/login", "/register", "/transactions", "/subscriptions"], (req, res) => {
+        res.sendFile(path.join(dist, "index.html"));
+    });
+}
 
 // ==================== HOME ROUTE ====================
 
@@ -111,7 +125,7 @@ app.use((err, req, res, next) => {
 connectDB().then(() => {
 
     // Start the Express server
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
 
         // Display the server URL in the terminal
         console.log(`Server is running on http://localhost:${PORT}`);
