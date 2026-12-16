@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: personal-finance-subscription-tracker
+    runtime: node
+    plan: free
+    branch: deployment
+    # Build React with Vite, then install the Express runtime dependencies.
+    buildCommand: npm --prefix client ci --include=dev && npm --prefix client run build && npm --prefix server ci --omit=dev
+    startCommand: npm --prefix server start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: JWT_SECRET
+        generateValue: true
+      # Enter the Atlas connection string in Render during setup.
+      - key: MONGO_URI
+        sync: false
