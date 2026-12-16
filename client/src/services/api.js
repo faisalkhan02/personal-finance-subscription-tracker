@@ -4,8 +4,8 @@ import axios from "axios";
 // Create a common Axios instance
 const api = axios.create({
 
-    // Read backend URL from the environment file
-    baseURL: import.meta.env.VITE_API_URL,
+    // Use the same server for the website and API in production.
+    baseURL: import.meta.env.PROD ? "/api" : import.meta.env.VITE_API_URL,
 
     // Set request timeout to 15 seconds
     timeout: 15000
