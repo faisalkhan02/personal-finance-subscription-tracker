@@ -1,0 +1,19 @@
+/* Dark background behind popup forms */
+dialog::backdrop {
+    background-color: rgba(15, 23, 42, 0.45);
+}
+
+/* Center popup forms on the screen */
+dialog {
+    margin: auto;
+}
+
+/* Keep financial numbers aligned */
+.money {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Improve mobile table scrolling */
+.table-wrapper {
+    overflow-x: auto;
+}

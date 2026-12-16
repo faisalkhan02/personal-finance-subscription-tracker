@@ -1,0 +1,329 @@
+/* Import Tailwind CSS */
+@import "tailwindcss";
+
+
+/* ================= GLOBAL STYLING ================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #edf1f5;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Improve button interaction */
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+/* Disabled button styling */
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Maintain space below sticky navbar */
+section {
+    scroll-margin-top: 100px;
+}
+
+/* Improve keyboard navigation */
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #6366f1;
+    outline-offset: 3px;
+}
+
+
+/* ================= NAVBAR ================= */
+
+/* Improve navbar separation */
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+}
+
+
+
+/* Logout button */
+header button {
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* Logout hover effect */
+header button:hover {
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+
+/* ================= REUSABLE COMPONENTS ================= */
+
+@layer components {
+
+    /* Common dashboard and form cards */
+    .card {
+        background-color: #ffffff;
+        border: 1px solid #d5dde7;
+        border-radius: 12px;
+        box-shadow:
+            0 2px 4px rgba(15, 23, 42, 0.04),
+            0 5px 12px rgba(15, 23, 42, 0.03);
+    }
+
+
+    /* ================= INPUT FIELDS ================= */
+
+    .input {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        background-color: #ffffff;
+        border: 1.5px solid #94a3b8;
+        border-radius: 7px;
+        color: #0f172a;
+        font-size: 14px;
+        font-weight: 400;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+    /* Highlight input on hover */
+    .input:hover {
+        border-color: #64748b;
+    }
+
+    /* Highlight active input field */
+    .input:focus {
+        background-color: #ffffff;
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    /* Improve placeholder visibility */
+    .input::placeholder {
+        color: #64748b;
+        opacity: 1;
+    }
+
+    /* Dropdown styling */
+    select.input {
+        cursor: pointer;
+    }
+
+    /* Description input */
+    textarea.input {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    /* Form field labels */
+    .label {
+        display: block;
+        margin-bottom: 7px;
+        color: #1e293b;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+    /* ================= BUTTONS ================= */
+
+    /* Main action button */
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        background-color: #4f46e5;
+        border: 1px solid #4f46e5;
+        border-radius: 7px;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 2px 4px rgba(79, 70, 229, 0.18);
+        transition: all 0.2s ease;
+    }
+
+    /* Main button hover effect */
+    .btn-primary:hover {
+        background-color: #4338ca;
+        border-color: #4338ca;
+    }
+
+    /* Secondary action button */
+    .btn-secondary {
+        background-color: #ffffff;
+        border: 1px solid #94a3b8;
+        padding: 11px 18px;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #334155;
+        transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+        background-color: #f1f5f9;
+        border-color: #64748b;
+    }
+
+
+    /* ================= HEADINGS ================= */
+
+    /* Common section heading */
+    .section-title {
+        font-size: 20px;
+        font-weight: 650;
+        color: #0f172a;
+        letter-spacing: -0.3px;
+    }
+
+
+    /* ================= TABLE STYLING ================= */
+
+    /* Table header cells */
+    .table-heading {
+        padding: 15px 20px;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    /* Table data cells */
+    .table-data {
+        padding: 17px 20px;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 400;
+        vertical-align: middle;
+    }
+
+
+    /* ================= NOTIFICATIONS ================= */
+
+    /* Error notification */
+    .error-message {
+        background-color: #fef2f2;
+        border: 1px solid #fca5a5;
+        color: #991b1b;
+        border-radius: 7px;
+        padding: 12px 16px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    /* Success notification */
+    .success-message {
+        background-color: #ecfdf5;
+        border: 1px solid #6ee7b7;
+        color: #4338ca;
+        border-radius: 7px;
+        padding: 12px 16px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+}
+
+
+/* ================= TABLE DESIGN ================= */
+
+/* Improve table header contrast */
+table thead {
+    background-color: #eaf0f6;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+/* Separate individual table rows */
+table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 0.15s ease;
+}
+
+/* Table row hover effect */
+table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Remove unnecessary last border */
+table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* Improve empty table message */
+table tbody td[colspan] {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Maintain table card corners */
+#transactions,
+#subscriptions {
+    overflow: hidden;
+}
+
+
+/* ================= POPUP FORMS ================= */
+
+/* Improve popup appearance */
+dialog {
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    color: #0f172a;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+/* Darken popup background */
+dialog::backdrop {
+    background-color: rgba(15, 23, 42, 0.5);
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 768px) {
+
+    section {
+        scroll-margin-top: 140px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+
+    .table-heading {
+        padding: 13px 16px;
+    }
+
+    .table-data {
+        padding: 15px 16px;
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}
